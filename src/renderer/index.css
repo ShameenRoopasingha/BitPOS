@@ -1,0 +1,633 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Base Canvas & Typography */
+    --background: 35 24% 97.5%;            /* #FBF9F5 — Alabaster Silk Ceramic */
+    --foreground: 24 15% 12%;              /* #1F1D1A — Obsidian Graphite Typography */
+
+    /* Glass Surfaces & Panels */
+    --card: 0 0% 100%;                     /* #FFFFFF / 0.75 — Frosted Alabaster Glass */
+    --card-foreground: 24 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 15% 12%;
+
+    /* Brand Primary */
+    --primary: 23 81% 54%;                 /* #E8732A — Matte Orange */
+    --primary-foreground: 0 0% 100%;       /* Pure White High Contrast */
+
+    /* Secondary Keycaps & Recessed Wells */
+    --secondary: 33 20% 93%;               /* #EFECE6 — Warm Titanium Keycap Fill */
+    --secondary-foreground: 24 15% 15%;    /* #262320 */
+    --muted: 33 22% 94.5%;                 /* #F3F0EA — Recessed Telemetry Wells */
+    --muted-foreground: 25 12% 40%;        /* #6B635A — Crisp Supporting Metadata Text (WCAG AAA) */
+
+    /* Accents & States */
+    --accent: 23 85% 95%;                  /* #FDF2EC — Warm Orange Tint */
+    --accent-foreground: 23 81% 40%;       /* #994716 — Deep Amber Focus */
+    --destructive: 350 85% 58%;            /* #E11D48 — Crimson Alert */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Hairlines & Focus */
+    --border: 33 18% 84%;                  /* #DDD6C9 — Milled Ceramic Hairline (1px) */
+    --input: 33 18% 82%;                   /* #DDD5C7 — Milled Ceramic Border for Inputs & Form Controls */
+    --ring: 23 81% 54%;                    /* Focus Ring */
+
+    /* Radii & Elevation */
+    --radius: 0.75rem;                     /* 12px Default Corner Radius */
+    --glass-blur: 24px;
+    --shadow-glow: 0 0 35px rgba(232, 115, 42, 0.15);
+    --shadow-glow-strong: 0 0 50px rgba(232, 115, 42, 0.25);
+
+    /* Telemetry Indicators */
+    --telemetry-moving: #059669;           /* Emerald Glow (Active / Online) */
+    --telemetry-idle: #D97706;             /* Amber Glow (Standby / Idle) */
+
+    /* Skeuomorphic Studio Tokens */
+    --border-specular: rgba(255, 255, 255, 0.95);
+    --btn-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #F5F1EB 100%);
+    --btn-secondary-border: #DCD5CB;
+    --btn-secondary-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+
+    --surface-recessed-bg: #F1ECE5;
+    --surface-recessed-border: #DDD7CC;
+    --surface-recessed-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06), 0 1px 0 0 rgba(255, 255, 255, 0.85);
+
+    --badge-plate-bg: linear-gradient(180deg, #FAF8F5 0%, #E8E2D8 100%);
+    --badge-plate-border: #C5BDB0;
+    --badge-plate-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    --kpi-gradient: linear-gradient(180deg, #1A1917 0%, #5E5851 100%);
+    --instrument-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    /* Sidebar Variables */
+    --sidebar-background: 35 24% 97.5%;
+    --sidebar-foreground: 24 15% 12%;
+    --sidebar-primary: 23 81% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 33 22% 93%;
+    --sidebar-accent-foreground: 24 15% 12%;
+    --sidebar-border: 33 18% 84%;
+    --sidebar-ring: 23 81% 54%;
+
+    /* Typography Hierarchy */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-subheading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* Base Canvas & Typography */
+    --background: 0 0% 5%;                 /* #0D0D0D / #040504 — Deep Midnight Obsidian Void */
+    --foreground: 33 28% 94%;              /* #F5F0EB — Soft Off-White */
+
+    /* Glass Surfaces & Panels */
+    --card: 222 47% 6%;                    /* #080C14 / 0.65 — Translucent Dark Glass */
+    --card-foreground: 0 0% 100%;
+    --popover: 222 47% 6%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Brand Primary */
+    --primary: 23 81% 54%;                 /* #E8732A — Matte Orange */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary Keycaps & Recessed Wells */
+    --secondary: 217 33% 20%;              /* #222B3A — Dark Titanium Keycap Fill */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 33% 12%;                  /* #141A24 — Recessed Muted Wells */
+    --muted-foreground: 215 20% 65%;       /* #94A3B8 — Cool Slate Supporting Text */
+
+    /* Accents & States */
+    --accent: 23 45% 16%;                  /* #3A2316 — Warm Obsidian Amber Tint */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 330 80% 60%;            /* #E64A85 — Cyber Pink / Emergency State */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Hairlines & Focus */
+    --border: 0 0% 12%;                    /* #1F1F1F — Hairline Slate */
+    --input: 0 0% 9%;                      /* #171717 — Recessed Input Field */
+    --ring: 23 81% 54%;
+
+    /* Telemetry Indicators */
+    --telemetry-moving: #10B981;           /* Emerald Glow */
+    --telemetry-idle: #F59E0B;             /* Amber Glow */
+
+    /* Skeuomorphic Studio Tokens */
+    --border-specular: rgba(255, 255, 255, 0.07);
+    --btn-secondary-bg: linear-gradient(180deg, #222B3A 0%, #141A24 100%);
+    --btn-secondary-border: #1F1F1F;
+    --btn-secondary-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+
+    --surface-recessed-bg: #060707;
+    --surface-recessed-border: #1F1F1F;
+    --surface-recessed-shadow: inset 0 2px 5px 0 rgba(0, 0, 0, 0.75), 0 1px 0 0 rgba(255, 255, 255, 0.04);
+
+    --badge-plate-bg: linear-gradient(180deg, #1A1B1C 0%, #0F1010 100%);
+    --badge-plate-border: #1F1F1F;
+    --badge-plate-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    --kpi-gradient: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+    --kpi-filter: drop-shadow(0 2px 10px rgba(232, 115, 42, 0.2));
+    --instrument-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+
+    /* Sidebar Variables */
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 23 81% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 33 28% 94%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 23 81% 54%;
+
+    /* Fix date input icon in dark mode */
+    ::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply overflow-x-hidden;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1;
+    background-color: hsl(var(--background));
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Headings Text Balance */
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  /* Tabular numbers for telemetry / finance */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Bitgard Selection Highlight */
+::selection {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* Glassmorphism Formula */
+.glass {
+  background: hsl(var(--card) / 0.7);
+  border: 1px solid hsl(var(--border) / 0.5);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* Studio Frosted Glass with Specular Reflection */
+.card-tactical, .card-specular {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card) / 0.9);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 6px 18px -4px rgba(0, 0, 0, 0.04), inset 0 1px 0 0 var(--border-specular);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .card-tactical, .dark .card-specular {
+  background-color: hsl(var(--card) / 0.65);
+  border-color: hsl(var(--border) / 0.7);
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 var(--border-specular);
+}
+
+.card-tactical:hover, .card-specular:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 12px 30px -8px hsl(var(--primary) / 0.16), inset 0 1px 0 0 var(--border-specular);
+}
+
+/* Primary 3D Matte Orange Keycap */
+.btn-tactile-primary {
+  background: linear-gradient(180deg, #EC8353 0%, #E8732A 50%, #C75C1D 100%);
+  color: #FFFFFF;
+  font-family: var(--font-subheading), sans-serif;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1.25rem;
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 4px 14px -2px rgba(232, 115, 42, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-tactile-primary:hover {
+  box-shadow: 
+    0 20px 50px -15px rgba(232, 115, 42, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 0 rgba(0, 0, 0, 0.25);
+}
+
+.btn-tactile-primary:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn-tactile-primary:disabled,
+.btn-tactile-primary[disabled] {
+  background: hsl(var(--primary) / 0.12) !important;
+  border: 1px solid hsl(var(--primary) / 0.35) !important;
+  box-shadow: none !important;
+  color: hsl(var(--primary)) !important;
+  opacity: 0.85 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  text-shadow: none !important;
+}
+
+/* Secondary Titanium Keycap */
+.btn-tactile-secondary {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--btn-secondary-border);
+  box-shadow: var(--btn-secondary-shadow);
+  color: hsl(var(--foreground));
+  font-family: var(--font-subheading), sans-serif;
+  font-weight: 500;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-tactile-secondary:hover {
+  border-color: hsl(var(--primary) / 0.5);
+}
+
+.btn-tactile-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn-tactile-secondary:disabled,
+.btn-tactile-secondary[disabled] {
+  background: var(--surface-recessed-bg) !important;
+  border: 1px solid var(--surface-recessed-border) !important;
+  box-shadow: none !important;
+  color: hsl(var(--muted-foreground)) !important;
+  opacity: 0.85 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Recessed Inset Chassis Well */
+.surface-recessed {
+  background-color: var(--surface-recessed-bg);
+  border: 1px solid var(--surface-recessed-border);
+  box-shadow: var(--surface-recessed-shadow);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+/* Raised Metal Equipment Plate */
+.badge-plate {
+  background: var(--badge-plate-bg);
+  border: 1px solid var(--badge-plate-border);
+  box-shadow: var(--badge-plate-shadow);
+  color: hsl(var(--foreground));
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+}
+
+/* Metallic KPI Text */
+.kpi-text {
+  background: var(--kpi-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: var(--instrument-text-shadow);
+}
+
+.dark .kpi-text {
+  filter: var(--kpi-filter, drop-shadow(0 2px 10px rgba(232, 115, 42, 0.2)));
+}
+
+/* Bitgard Card Specification */
+.card {
+  border-radius: 1.5rem; /* 24px */
+  padding: 1.5rem;
+  background: hsl(var(--card) / 0.5);
+  border: 1px solid hsl(var(--border) / 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 20px 40px -12px hsl(var(--primary) / 0.15);
+}
+
+/* Shimmer / Holographic text utilities */
+.text-holo-orange {
+  background: linear-gradient(
+    90deg,
+    #ff9f43 0%,
+    #ffbe76 20%,
+    #e8732a 40%,
+    #ffcf9f 60%,
+    #ec8353 80%,
+    #c75c1d 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holo-shimmer 6s linear infinite;
+}
+
+.text-holo-white {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #d4d4d8 20%,
+    #ffffff 40%,
+    #e4e4e7 60%,
+    #ffffff 80%,
+    #d4d4d8 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holo-shimmer 6s linear infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #ff9f43 0%,
+    #ffbe76 20%,
+    #e8732a 40%,
+    #ffcf9f 60%,
+    #ec8353 80%,
+    #c75c1d 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holo-shimmer 6s linear infinite;
+}
+
+@keyframes holo-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Animations & Micro-Interactions */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .mask-border {
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* ==========================================================================
+   ApexCharts Bitgard Theme Overrides & Tactical Orange Styling
+   ========================================================================== */
+.apexcharts-canvas {
+  font-family: var(--font-body), sans-serif !important;
+}
+
+/* Series markers & Hover Points */
+.apexcharts-series-markers circle,
+.apexcharts-marker {
+  fill: #e8732a !important;
+  stroke: #ffffff !important;
+}
+
+/* Tooltip bullet indicator */
+.apexcharts-tooltip-marker {
+  background-color: #e8732a !important;
+  border-color: #e8732a !important;
+}
+
+.apexcharts-tooltip {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 var(--border-specular) !important;
+  border-radius: 0.75rem !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.apexcharts-tooltip-title {
+  background: hsl(var(--muted)) !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  font-family: var(--font-subheading), sans-serif !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.apexcharts-tooltip-text-y-value,
+.apexcharts-tooltip-text-goals-value,
+.apexcharts-tooltip-text-y-label {
+  font-family: var(--font-mono), monospace !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Toolbar & Selected Tool (Zoom, Pan, Reset) */
+.apexcharts-toolbar svg {
+  fill: hsl(var(--muted-foreground)) !important;
+  transition: fill 0.15s ease !important;
+}
+
+.apexcharts-toolbar svg:hover {
+  fill: #e8732a !important;
+}
+
+.apexcharts-selected svg {
+  fill: #e8732a !important;
+}
+
+.apexcharts-theme-dark .apexcharts-toolbar svg:hover,
+.apexcharts-theme-light .apexcharts-toolbar svg:hover {
+  fill: #e8732a !important;
+}
+
+/* Crosshairs & Selection Box */
+.apexcharts-xcrosshairs,
+.apexcharts-ycrosshairs {
+  stroke: #e8732a !important;
+  stroke-dasharray: 4 !important;
+}
+
+.apexcharts-selection-rect {
+  fill: rgba(232, 115, 42, 0.15) !important;
+  stroke: #e8732a !important;
+}
+
+/* ==========================================================================
+   Day Theme (Alabaster Silk & Ceramic) Refinements
+   ========================================================================== */
+html:not(.dark) {
+  /* High-Clarity ApexCharts for Day Lighting */
+  .apexcharts-text tspan {
+    fill: #262320 !important;
+  }
+  .apexcharts-xaxis-label text,
+  .apexcharts-yaxis-label text {
+    fill: #6F675F !important;
+    font-weight: 500 !important;
+  }
+  .apexcharts-gridline {
+    stroke: #E5DFD4 !important;
+  }
+  .apexcharts-tooltip {
+    background: #FFFFFF !important;
+    border: 1px solid #DDD6C9 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.95) !important;
+    color: #1F1D1A !important;
+  }
+  .apexcharts-tooltip-title {
+    background: #F4EFE6 !important;
+    border-bottom: 1px solid #DDD6C9 !important;
+    color: #1F1D1A !important;
+  }
+  .apexcharts-tooltip-text-y-value,
+  .apexcharts-tooltip-text-goals-value,
+  .apexcharts-tooltip-text-y-label {
+    color: #1F1D1A !important;
+  }
+  .apexcharts-toolbar svg {
+    fill: #7B736B !important;
+  }
+  .apexcharts-toolbar svg:hover,
+  .apexcharts-selected svg {
+    fill: #E8732A !important;
+  }
+  
+  /* Eye-friendly Alabaster Scrollbars */
+  ::-webkit-scrollbar-track {
+    background: #F3EFE8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4CCC0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #BDB3A3;
+  }
+
+  /* Table Hover Contrast */
+  tr.table-row:hover {
+    background-color: rgba(232, 115, 42, 0.05) !important;
+  }
+}

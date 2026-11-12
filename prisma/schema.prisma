@@ -1,0 +1,374 @@
+// Prisma Schema for POS & IMS
+// Database: SQLite with Supabase PostgreSQL Sync
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// SYNC MANAGEMENT
+// ============================================
+
+model SyncQueue {
+  id         String   @id @default(uuid())
+  tableName  String   // e.g., "User", "Product", "Sale"
+  recordId   String   // ID of the changed record
+  operation  String   // "CREATE", "UPDATE", "DELETE"
+  data       String?  // JSON of the changed data
+  createdAt  DateTime @default(now())
+  retryCount Int      @default(0)
+  
+  @@index([tableName, recordId])
+}
+
+model SyncStatus {
+  id             String    @id @default("singleton")
+  lastSyncAt     DateTime?
+  isOnline       Boolean   @default(false)
+  lastOnlineAt   DateTime?
+  syncInProgress Boolean   @default(false)
+  pendingCount   Int       @default(0)
+}
+
+// ============================================
+// USER MANAGEMENT
+// ============================================
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String
+  name      String
+  role      String    @default("SELLER") // SHOP_OWNER, SALES_ADMIN, CASHIER, SELLER
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  syncedAt  DateTime?
+  deletedAt DateTime?
+  sales     Sale[]
+}
+
+// ============================================
+// PRODUCT MANAGEMENT
+// ============================================
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  syncedAt  DateTime?
+  deletedAt DateTime?
+  products  Product[]
+}
+
+model Product {
+  id            String     @id @default(uuid())
+  sku           String     @unique
+  barcode       String?    @unique // For barcode scanner integration
+  name          String
+  description   String?
+  price         Float
+  cost          Float
+  categoryId    String
+  category      Category   @relation(fields: [categoryId], references: [id])
+  supplierId    String?
+  supplier      Supplier?  @relation(fields: [supplierId], references: [id])
+  // Product type: PACKAGED (sold as units) or LOOSE (sold by weight)
+  sellType      String     @default("PACKAGED") // PACKAGED, LOOSE
+  unitOfMeasure String     @default("pcs") // pcs, kg, g, L, mL
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  syncedAt      DateTime?
+  deletedAt     DateTime?
+  inventory            Inventory?
+  saleItems            SaleItem[]
+  returnItems          ReturnItem[]
+  supplierReturnItems  SupplierReturnItem[]
+}
+
+// ============================================
+// INVENTORY MANAGEMENT
+// ============================================
+
+model Inventory {
+  id        String           @id @default(uuid())
+  productId String           @unique
+  product   Product          @relation(fields: [productId], references: [id])
+  quantity  Int              @default(0)
+  minStock  Int              @default(10)
+  location  String?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  syncedAt  DateTime?
+  deletedAt DateTime?
+  batches   InventoryBatch[]
+}
+
+model InventoryBatch {
+  id          String    @id @default(uuid())
+  inventoryId String
+  inventory   Inventory @relation(fields: [inventoryId], references: [id])
+  batchNo     String
+  quantity    Int
+  expiryDate  DateTime?
+  status      String    @default("GOOD") // GOOD, EXPIRING_SOON, EXPIRED, DEFECTIVE, OUT_OF_STOCK
+  receivedAt  DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  syncedAt    DateTime?
+  deletedAt   DateTime?
+}
+
+// ============================================
+// SALES MANAGEMENT
+// ============================================
+
+model Sale {
+  id          String     @id @default(uuid())
+  saleNumber  String     @unique
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  customerId  String?
+  customer    Customer?  @relation(fields: [customerId], references: [id])
+  items       SaleItem[]
+  returns     Return[]
+  subtotal    Float
+  tax         Float
+  discount    Float      @default(0)
+  total       Float
+  paymentType String     @default("CASH") // CASH, CARD, MOBILE
+  status      String     @default("COMPLETED") // COMPLETED, VOIDED, PENDING, PARTIALLY_RETURNED
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  syncedAt    DateTime?
+  deletedAt   DateTime?
+}
+
+model SaleItem {
+  id        String    @id @default(uuid())
+  saleId    String
+  sale      Sale      @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product   @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float
+  discount  Float     @default(0)
+  total     Float
+  createdAt DateTime  @default(now())
+  syncedAt  DateTime?
+  deletedAt DateTime?
+}
+
+// ============================================
+// RETURNS MANAGEMENT
+// ============================================
+
+model Return {
+  id           String       @id @default(uuid())
+  returnNumber String       @unique
+  saleId       String
+  sale         Sale         @relation(fields: [saleId], references: [id])
+  userId       String
+  reason       String?
+  items        ReturnItem[]
+  subtotal     Float
+  tax          Float
+  total        Float
+  status       String       @default("COMPLETED") // COMPLETED, PENDING
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  syncedAt     DateTime?
+  deletedAt    DateTime?
+}
+
+model ReturnItem {
+  id           String    @id @default(uuid())
+  returnId     String
+  return       Return    @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product   @relation(fields: [productId], references: [id])
+  quantity     Int
+  price        Float
+  total        Float
+  reviewStatus String    @default("NOT_APPLICABLE") // PENDING, APPROVED, REJECTED, NOT_APPLICABLE
+  reviewedAt   DateTime?
+  reviewNotes  String?
+  createdAt    DateTime  @default(now())
+  syncedAt     DateTime?
+  deletedAt    DateTime?
+}
+
+// ============================================
+// CUSTOMER & SUPPLIER MANAGEMENT
+// ============================================
+
+model Customer {
+  id        String    @id @default(uuid())
+  name      String
+  email     String?   @unique
+  phone     String?
+  address   String?
+  notes     String?
+  nid       String?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  syncedAt  DateTime?
+  deletedAt DateTime?
+  sales     Sale[]
+}
+
+model Supplier {
+  id              String           @id @default(uuid())
+  name            String
+  company         String?
+  contactName     String?
+  email           String?          @unique
+  phone           String?
+  address         String?
+  notes           String?
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  syncedAt        DateTime?
+  deletedAt       DateTime?
+  products        Product[]
+  supplierReturns SupplierReturn[]
+  purchaseOrders  PurchaseOrder[]
+}
+
+// ============================================
+// SUPPLIER RETURNS
+// ============================================
+
+model SupplierReturn {
+  id            String               @id @default(uuid())
+  returnNumber  String               @unique
+  supplierId    String
+  supplier      Supplier             @relation(fields: [supplierId], references: [id])
+  userId        String
+  reason        String               // DEFECTIVE, EXPIRED, RECALL, WRONG_SHIPMENT, OTHER
+  creditNoteNo  String?
+  items         SupplierReturnItem[]
+  subtotal      Float
+  total         Float
+  status        String               @default("COMPLETED") // COMPLETED, PENDING, CREDITED
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  syncedAt      DateTime?
+  deletedAt     DateTime?
+}
+
+model SupplierReturnItem {
+  id               String         @id @default(uuid())
+  supplierReturnId String
+  supplierReturn   SupplierReturn @relation(fields: [supplierReturnId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product        @relation(fields: [productId], references: [id])
+  quantity         Int
+  cost             Float
+  total            Float
+  batchNo          String?
+  expiryDate       DateTime?
+  createdAt        DateTime       @default(now())
+  syncedAt         DateTime?
+  deletedAt        DateTime?
+}
+
+// ============================================
+// NOTIFICATION SYSTEM
+// ============================================
+
+model Notification {
+  id        String    @id @default(uuid())
+  type      String    // LOW_STOCK, OUT_OF_STOCK, EXPIRING_SOON, EXPIRED, DEFECTIVE
+  title     String
+  message   String
+  data      String?   // JSON for related entity IDs
+  isRead    Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  syncedAt  DateTime?
+  deletedAt DateTime?
+}
+
+// ============================================
+// DISCOUNTS & PROMOTIONS
+// ============================================
+
+model Discount {
+  id          String    @id @default(uuid())
+  code        String    @unique
+  name        String
+  type        String    // PERCENTAGE, FIXED
+  value       Float     // e.g., 10 for 10% or Rs.10
+  minPurchase Float?    // Minimum cart value required
+  maxDiscount Float?    // Cap for percentage discounts
+  startDate   DateTime?
+  endDate     DateTime?
+  isActive    Boolean   @default(true)
+  usageLimit  Int?      // Max total uses allowed
+  usageCount  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  syncedAt    DateTime?
+  deletedAt   DateTime?
+}
+
+// ============================================
+// PURCHASE ORDERS
+// ============================================
+
+model PurchaseOrder {
+  id           String              @id @default(uuid())
+  poNumber     String              @unique
+  supplierId   String
+  supplier     Supplier            @relation(fields: [supplierId], references: [id])
+  items        PurchaseOrderItem[]
+  subtotal     Float
+  tax          Float               @default(0)
+  total        Float
+  status       String              @default("DRAFT") // DRAFT, ORDERED, RECEIVED, CANCELLED
+  notes        String?
+  orderedAt    DateTime?
+  receivedAt   DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  syncedAt     DateTime?
+  deletedAt    DateTime?
+}
+
+model PurchaseOrderItem {
+  id              String        @id @default(uuid())
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  productId       String
+  quantity        Int
+  unitCost        Float
+  receivedQty     Int           @default(0)
+  total           Float
+  createdAt       DateTime      @default(now())
+  syncedAt        DateTime?
+  deletedAt       DateTime?
+}
+
+// ============================================
+// APP LICENSING & SUBSCRIPTION
+// ============================================
+
+model License {
+  id         String   @id @default("singleton")
+  tier       String   // STARTER, PRO, ENTERPRISE
+  cycle      String?  @default("MONTHLY") // MONTHLY, ANNUALLY
+  expiresAt  DateTime
+  signature  String   // To prevent tampering with SQLite directly
+  lastSyncAt DateTime @default(now())
+}
+
+

@@ -1,0 +1,25 @@
+[package]
+name = "pos-ims"
+version = "1.0.0"
+description = "POS & IMS Offline-First Desktop Application"
+authors = ["Shameen Roopasingha"]
+edition = "2021"
+
+[lib]
+name = "pos_ims_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.1", features = [] }
+tauri-plugin-shell = "2.1"
+tauri-plugin-process = "2.1"
+tauri-plugin-dialog = "2.1"
+tauri-plugin-notification = "2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+log = "0.4"

@@ -1,0 +1,167 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+    darkMode: "class",
+    content: [
+        "./index.html",
+        "./src/**/*.{js,ts,jsx,tsx}",
+    ],
+    theme: {
+        container: {
+            center: true,
+            padding: "2rem",
+            screens: {
+                "2xl": "1400px",
+            },
+        },
+        extend: {
+            colors: {
+                border: "hsl(var(--border) / <alpha-value>)",
+                input: "hsl(var(--input) / <alpha-value>)",
+                ring: "hsl(var(--ring) / <alpha-value>)",
+                background: "hsl(var(--background) / <alpha-value>)",
+                foreground: "hsl(var(--foreground) / <alpha-value>)",
+                primary: {
+                    DEFAULT: "hsl(var(--primary) / <alpha-value>)",
+                    foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
+                    50: "#fdf2ec",
+                    100: "#fbe4d8",
+                    200: "#f6c4ac",
+                    300: "#f1a47f",
+                    400: "#ec8353",
+                    500: "#e8732a",
+                    600: "#c75c1d",
+                    700: "#994716",
+                    800: "#6e3310",
+                    900: "#441f0a",
+                },
+                secondary: {
+                    DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
+                    foreground: "hsl(var(--secondary-foreground) / <alpha-value>)",
+                },
+                destructive: {
+                    DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
+                    foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
+                },
+                muted: {
+                    DEFAULT: "hsl(var(--muted) / <alpha-value>)",
+                    foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
+                },
+                accent: {
+                    DEFAULT: "hsl(var(--accent) / <alpha-value>)",
+                    foreground: "hsl(var(--accent-foreground) / <alpha-value>)",
+                },
+                card: {
+                    DEFAULT: "hsl(var(--card) / <alpha-value>)",
+                    foreground: "hsl(var(--card-foreground) / <alpha-value>)",
+                },
+                popover: {
+                    DEFAULT: "hsl(var(--popover) / <alpha-value>)",
+                    foreground: "hsl(var(--popover-foreground) / <alpha-value>)",
+                },
+                dark: {
+                    50: "#1a1b1c",
+                    100: "#141515",
+                    200: "#0f1010",
+                    300: "#0a0b0b",
+                    400: "#060707",
+                    500: "#040504",
+                    600: "#030403",
+                    700: "#020302",
+                    800: "#010201",
+                    900: "#000100",
+                },
+                slate: {
+                    50: "#f8fafc",
+                    100: "#f1f5f9",
+                    200: "#e2e8f0",
+                    300: "#cbd5e1",
+                    400: "#94a3b8",
+                    500: "#64748b",
+                    600: "#475569",
+                    700: "#334155",
+                    800: "#1e293b",
+                    900: "#0f172a",
+                    950: "#020617",
+                },
+                sidebar: {
+                    DEFAULT: "hsl(var(--sidebar-background, var(--card)) / <alpha-value>)",
+                    foreground: "hsl(var(--sidebar-foreground, var(--card-foreground)) / <alpha-value>)",
+                    primary: "hsl(var(--sidebar-primary, var(--primary)) / <alpha-value>)",
+                    "primary-foreground": "hsl(var(--sidebar-primary-foreground, var(--primary-foreground)) / <alpha-value>)",
+                    accent: "hsl(var(--sidebar-accent, var(--muted)) / <alpha-value>)",
+                    "accent-foreground": "hsl(var(--sidebar-accent-foreground, var(--foreground)) / <alpha-value>)",
+                    border: "hsl(var(--sidebar-border, var(--border)) / <alpha-value>)",
+                    ring: "hsl(var(--sidebar-ring, var(--ring)) / <alpha-value>)",
+                },
+            },
+            fontFamily: {
+                heading: ["var(--font-heading)", "Orbitron", "sans-serif"],
+                subheading: ["var(--font-subheading)", "Space Grotesk", "sans-serif"],
+                body: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
+                sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
+                mono: ["var(--font-mono)", "JetBrains Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+            },
+            boxShadow: {
+                "tactile-primary": "0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px -2px rgba(232, 115, 42, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 0 rgba(0, 0, 0, 0.25)",
+                "tactile-primary-hover": "0 20px 50px -15px rgba(232, 115, 42, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 0 rgba(0, 0, 0, 0.25)",
+                "tactile-primary-active": "0 1px 1px rgba(0, 0, 0, 0.2), inset 0 2px 3px 0 rgba(0, 0, 0, 0.35)",
+                "specular": "inset 0 1px 0 0 var(--border-specular)",
+                "glow": "0 0 35px rgba(232, 115, 42, 0.15)",
+                "glow-strong": "0 0 50px rgba(232, 115, 42, 0.25)",
+            },
+            fontSize: {
+                "xs": ["0.640rem", { lineHeight: "1.6" }],
+                "sm": ["0.800rem", { lineHeight: "1.6" }],
+                "base": ["1.000rem", { lineHeight: "1.6" }],
+                "lg": ["1.250rem", { lineHeight: "1.4" }],
+                "xl": ["1.563rem", { lineHeight: "1.3" }],
+                "2xl": ["1.953rem", { lineHeight: "1.2" }],
+                "3xl": ["2.441rem", { lineHeight: "1.15" }],
+                "4xl": ["3.052rem", { lineHeight: "1.1" }],
+                "5xl": ["3.815rem", { lineHeight: "1.05" }],
+                "6xl": ["4.768rem", { lineHeight: "1.0" }],
+                "7xl": ["5.960rem", { lineHeight: "1.0" }],
+                "8xl": ["7.451rem", { lineHeight: "1.0" }],
+                "9xl": ["9.313rem", { lineHeight: "1.0" }],
+            },
+            borderRadius: {
+                sm: "calc(var(--radius) - 4px)",
+                md: "calc(var(--radius) - 2px)",
+                lg: "var(--radius)",
+                xl: "1rem",
+                "2xl": "1.5rem",
+                full: "9999px",
+            },
+            keyframes: {
+                "accordion-down": {
+                    from: { height: "0" },
+                    to: { height: "var(--radix-accordion-content-height)" },
+                },
+                "accordion-up": {
+                    from: { height: "var(--radix-accordion-content-height)" },
+                    to: { height: "0" },
+                },
+                aurora: {
+                    from: {
+                        backgroundPosition: "50% 50%, 50% 50%",
+                    },
+                    to: {
+                        backgroundPosition: "350% 50%, 350% 50%",
+                    },
+                },
+                "holo-shimmer": {
+                    to: {
+                        backgroundPosition: "200% center",
+                    },
+                },
+            },
+            animation: {
+                "accordion-down": "accordion-down 0.2s ease-out",
+                "accordion-up": "accordion-up 0.2s ease-out",
+                aurora: "aurora 60s linear infinite",
+                "holo-shimmer": "holo-shimmer 6s linear infinite",
+            },
+        },
+    },
+    plugins: [require("tailwindcss-animate")],
+}

@@ -1,0 +1,1 @@
+const { PrismaClient } = require('@prisma/client'); const prisma = new PrismaClient(); async function main() { const sales = await prisma.sale.findMany({ select: { id: true, total: true, createdAt: true, saleNumber: true, status: true } }); console.log(sales); } main().catch(console.error).finally(() => prisma.$disconnect());

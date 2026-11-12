@@ -1,0 +1,20 @@
+--- a/src/renderer/lib/mockApi.ts
++++ b/src/renderer/lib/mockApi.ts
+@@ -193,7 +193,8 @@ export const mockApi: ElectronAPI = {
+         getDefective: async () => ({ success: true, data: [] }),
+         getAllWithDetails: async () => ({ success: true, data: MOCK_INVENTORY }),
+         updateBatch: async () => ({ success: true }),
+-        deleteBatch: async () => ({ success: true })
++        deleteBatch: async () => ({ success: true }),
++        processBatchDefect: async () => ({ success: true, data: true })
+     },
+     sales: {
+         create: async () => ({ success: true }),
+@@ -234,6 +235,7 @@ export const mockApi: ElectronAPI = {
+             success: true, data: {
+                 totalSales: MOCK_SALES.reduce((sum, s) => sum + s.total, 0),
+                 todaySales: todaySales.reduce((sum, s) => sum + s.total, 0),
++                todaySalesCount: todaySales.length,
+                 totalProducts: MOCK_PRODUCTS.length,
+                 lowStockCount: MOCK_INVENTORY.filter(i => i.quantity <= i.minStock).length,
+                 expiringCount: 2,

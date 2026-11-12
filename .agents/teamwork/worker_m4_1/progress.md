@@ -1,0 +1,16 @@
+# Progress: Worker M4-1
+- Last visited: 2026-10-04T17:33:00Z
+- Status: All M4 tasks implemented and verified.
+- Tasks Completed:
+  - Task 1: Features 17 & 18 implemented in `cartSlice.ts` (loose items decimal quantities, taxInclusive mode, non-negative bounds).
+  - Task 2: Features 18 & 23 implemented in `sale.service.ts` (taxInclusive calculations, discountCode usage tracking) and CH-MS3 schema fix in `schemas/index.ts`.
+  - Task 3: Features 19 & 20 implemented in `return.service.ts` (voided check, product lineage, quantity bounds against non-rejected returns, PARTIALLY_RETURNED status, review idempotency 'Item has already been reviewed').
+  - Task 4: Features 21 & 22 implemented in `sale.service.ts` (void net restoration factoring prior non-rejected returns in prisma.$transaction) and `ReportsPage.tsx` (filtering out VOIDED sales).
+  - Task 5: Feature 24 implemented in `purchaseOrder.service.ts` (atomic unique PO number generation with timestamp/random suffix matching /^PO-\d+/, negative receive rejection, ordered quantity limit check, ghost item safe handling).
+  - Task 6: Feature 25 implemented in `ReportsPage.tsx` (chart print selector `.apexcharts-canvas svg`).
+  - Task 7: Feature 26 implemented in `sync.service.ts` (TABLE_CREATE_STATEMENTS with Discount, PurchaseOrder, PurchaseOrderItem, License, soft deletes propagation, relation fields).
+  - Task 8: Verification & compilation passed with 100% clean results:
+    - `npx tsc --noEmit` -> code 0 (0 errors)
+    - `npx tsc -b` -> code 0 (0 errors)
+    - `npm run build:web` -> code 0 (clean Vite production bundle)
+    - `npx tsx tests/e2e/run-all.ts` -> 34 passed, 0 failed, 184 passed (100%)
